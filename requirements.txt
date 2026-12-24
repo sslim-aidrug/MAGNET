@@ -1,0 +1,15 @@
+# MAGNET -- Python dependencies. See README.md for installation.
+# torch and torch-scatter must match your CUDA toolkit.
+
+torch==2.11.0
+torch-geometric==2.7.0
+torch-scatter==2.1.2
+transformers==4.50.3
+rdkit==2026.3.1
+numpy==1.26.4
+scipy==1.15.3
+scikit-learn==1.7.2
+pandas==2.3.3
+networkx==3.4.2
+PyYAML==6.0.2
+tqdm==4.67.3

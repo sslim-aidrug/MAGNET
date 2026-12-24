@@ -1,0 +1,241 @@
+# Dataset-specific fine-tuning configurations for `python -m magnet.finetune`,
+# selected by dataset and split. Explicit command-line arguments take precedence.
+#
+#   smiles_proj_dim: 0   the 932D molecule vector enters the fusion unprojected
+#   ft_mode: full        GPS + ChemBERTa + head are all trained
+#   ft_mode: cb_frozen   ChemBERTa is frozen; chemberta_lr_ratio is then null
+common:
+  epochs: 100
+  patience: 100
+  batch_size: 64
+  warmup_epochs: 2
+  grad_clip: 1.0
+  normalize_regression: true
+  graph_aggregation: max
+  node_dim: 932
+  smiles_dim: 932
+  attn_dropout: 0.1
+
+random:
+  BBBP:
+    lr: 0.0005
+    smiles_proj_dim: 256
+    dropout: 0.1
+    weight_decay: 1.0e-05
+    ft_mode: full
+    gps_lr_ratio: 1.0
+    chemberta_lr_ratio: 0.1
+    chemberta_max_len: 128
+    task_type: classification
+    num_tasks: 1
+  BACE:
+    lr: 0.0005
+    smiles_proj_dim: 512
+    dropout: 0.1
+    weight_decay: 0.0001
+    ft_mode: cb_frozen
+    gps_lr_ratio: 1.0
+    chemberta_lr_ratio: null
+    chemberta_max_len: 128
+    task_type: classification
+    num_tasks: 1
+  HIV:
+    lr: 0.0005
+    smiles_proj_dim: 512
+    dropout: 0.1
+    weight_decay: 0.0001
+    ft_mode: cb_frozen
+    gps_lr_ratio: 1.0
+    chemberta_lr_ratio: null
+    chemberta_max_len: 128
+    task_type: classification
+    num_tasks: 1
+  SIDER:
+    lr: 0.001
+    smiles_proj_dim: 512
+    dropout: 0.1
+    weight_decay: 0.001
+    ft_mode: cb_frozen
+    gps_lr_ratio: 1.0
+    chemberta_lr_ratio: null
+    chemberta_max_len: 512
+    task_type: classification
+    num_tasks: 27
+  ClinTox:
+    lr: 0.00167847
+    smiles_proj_dim: 256
+    dropout: 0.3
+    weight_decay: 0.0
+    ft_mode: full
+    gps_lr_ratio: 0.9469
+    chemberta_lr_ratio: 0.6578
+    chemberta_max_len: 128
+    task_type: classification
+    num_tasks: 2
+  Tox21:
+    lr: 0.0001
+    smiles_proj_dim: 0
+    dropout: 0.2
+    weight_decay: 0.0
+    ft_mode: cb_frozen
+    gps_lr_ratio: 1.0
+    chemberta_lr_ratio: null
+    chemberta_max_len: 512
+    task_type: classification
+    num_tasks: 12
+  ToxCast:
+    lr: 0.0019839
+    smiles_proj_dim: 256
+    dropout: 0.3
+    weight_decay: 0.0
+    ft_mode: full
+    gps_lr_ratio: 0.2717
+    chemberta_lr_ratio: 0.7248
+    chemberta_max_len: 128
+    task_type: classification
+    num_tasks: 617
+  ESOL:
+    lr: 0.00167847
+    smiles_proj_dim: 512
+    dropout: 0.3
+    weight_decay: 0.0
+    ft_mode: full
+    gps_lr_ratio: 0.9469
+    chemberta_lr_ratio: 0.6578
+    chemberta_max_len: 128
+    task_type: regression
+    num_tasks: 1
+  FreeSolv:
+    lr: 0.0005
+    smiles_proj_dim: 0
+    dropout: 0.3
+    weight_decay: 0.001
+    ft_mode: full
+    gps_lr_ratio: 1.0
+    chemberta_lr_ratio: 0.1
+    chemberta_max_len: 128
+    task_type: regression
+    num_tasks: 1
+  Lipo:
+    lr: 0.005
+    smiles_proj_dim: 512
+    dropout: 0.1
+    weight_decay: 0.0
+    ft_mode: cb_frozen
+    gps_lr_ratio: 1.0
+    chemberta_lr_ratio: null
+    chemberta_max_len: 512
+    task_type: regression
+    num_tasks: 1
+
+scaffold:
+  BBBP:
+    lr: 0.0019839
+    smiles_proj_dim: 256
+    dropout: 0.3
+    weight_decay: 0.0
+    ft_mode: full
+    gps_lr_ratio: 0.2717
+    chemberta_lr_ratio: 0.7248
+    chemberta_max_len: 128
+    task_type: classification
+    num_tasks: 1
+  BACE:
+    lr: 0.0001
+    smiles_proj_dim: 256
+    dropout: 0.3
+    weight_decay: 1.0e-05
+    ft_mode: cb_frozen
+    gps_lr_ratio: 1.0
+    chemberta_lr_ratio: null
+    chemberta_max_len: 512
+    task_type: classification
+    num_tasks: 1
+  HIV:
+    lr: 0.0019839
+    smiles_proj_dim: 512
+    dropout: 0.3
+    weight_decay: 0.0
+    ft_mode: full
+    gps_lr_ratio: 0.2717
+    chemberta_lr_ratio: 0.7248
+    chemberta_max_len: 128
+    task_type: classification
+    num_tasks: 1
+  SIDER:
+    lr: 0.00167847
+    smiles_proj_dim: 512
+    dropout: 0.3
+    weight_decay: 0.0
+    ft_mode: full
+    gps_lr_ratio: 0.9469
+    chemberta_lr_ratio: 0.6578
+    chemberta_max_len: 128
+    task_type: classification
+    num_tasks: 27
+  ClinTox:
+    lr: 0.0019839
+    smiles_proj_dim: 256
+    dropout: 0.3
+    weight_decay: 0.0
+    ft_mode: full
+    gps_lr_ratio: 0.2717
+    chemberta_lr_ratio: 0.7248
+    chemberta_max_len: 128
+    task_type: classification
+    num_tasks: 2
+  Tox21:
+    lr: 0.0001
+    smiles_proj_dim: 0
+    dropout: 0.2
+    weight_decay: 0.0
+    ft_mode: full
+    gps_lr_ratio: 1.0
+    chemberta_lr_ratio: 0.5
+    chemberta_max_len: 128
+    task_type: classification
+    num_tasks: 12
+  ToxCast:
+    lr: 0.00167847
+    smiles_proj_dim: 256
+    dropout: 0.3
+    weight_decay: 0.0
+    ft_mode: full
+    gps_lr_ratio: 0.9469
+    chemberta_lr_ratio: 0.6578
+    chemberta_max_len: 128
+    task_type: classification
+    num_tasks: 617
+  ESOL:
+    lr: 0.00167847
+    smiles_proj_dim: 512
+    dropout: 0.3
+    weight_decay: 0.0
+    ft_mode: full
+    gps_lr_ratio: 0.9469
+    chemberta_lr_ratio: 0.6578
+    chemberta_max_len: 128
+    task_type: regression
+    num_tasks: 1
+  FreeSolv:
+    lr: 0.005
+    smiles_proj_dim: 128
+    dropout: 0.3
+    weight_decay: 0.0001
+    ft_mode: cb_frozen
+    gps_lr_ratio: 1.0
+    chemberta_lr_ratio: null
+    chemberta_max_len: 512
+    task_type: regression
+    num_tasks: 1
+  Lipo:
+    lr: 0.0019839
+    smiles_proj_dim: 128
+    dropout: 0.3
+    weight_decay: 0.0
+    ft_mode: full
+    gps_lr_ratio: 0.2717
+    chemberta_lr_ratio: 0.7248
+    chemberta_max_len: 128
+    task_type: regression
+    num_tasks: 1

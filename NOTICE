@@ -1,0 +1,75 @@
+MAGNET -- Third-party notices
+
+MAGNET is released under the MIT License; see LICENSE.  This file records the
+third-party code included in MAGNET together with the copyright notices that
+their licenses require to be retained.
+
+-------------------------------------------------------------------------------
+
+JT-VAE
+https://github.com/wengong-jin/icml18-jtnn
+
+Copyright (c) 2018 Wengong Jin, Regina Barzilay, Tommi Jaakkola
+
+The Junction-Tree decomposition helpers in magnet/metagraph/fragmentation.py are
+derived from the official JT-VAE implementation.
+
+-------------------------------------------------------------------------------
+
+GraphGPS
+https://github.com/rampasek/GraphGPS
+
+Copyright (c) 2022 Ladislav Rampášek, Michael Galkin, Vijay Prakash Dwivedi,
+Dominique Beaini
+
+Portions of the graph encoder in magnet/gps_model.py and of the positional
+encoding in magnet/metagraph/pos_encoding.py are adapted from GraphGPS.
+
+-------------------------------------------------------------------------------
+
+Chemprop
+https://github.com/chemprop/chemprop
+
+Copyright (c) 2024 The Chemprop Development Team (Regina Barzilay, Jackson Burns,
+Yunsie Chung, David Graff, William Green, Kevin Greenman, Yanfei Guan,
+Esther Heid, Lior Hirschfeld, Tommi Jaakkola, Wengong Jin, Shih-Cheng Li,
+Mengjie Liu, Charles McGill, Kyle Swanson, Allison Tam, Florence Vermeire,
+Haoyang Wu, and Kevin Yang)
+
+The scaffold splitting implementation in
+magnet/data_preprocessing/scaffold_split.py is adapted from Chemprop.
+
+-------------------------------------------------------------------------------
+
+JT-VAE, GraphGPS and Chemprop are each distributed under the MIT License, the
+terms of which are reproduced once below.  The copyright notice of each project
+is given in its own section above.
+
+    MIT License
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+-------------------------------------------------------------------------------
+
+HiMol
+https://github.com/ZangXuan/HiMol
+
+The fused-ring decomposition rule follows HiMol (Zang et al., 2023).  It is an
+independent implementation of the rule described in that work; no HiMol code is
+included in MAGNET.

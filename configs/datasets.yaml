@@ -1,0 +1,21 @@
+# Dataset configuration for meta-graph construction and train/validation/test splitting.
+
+raw_dir: data/raw
+output_dir: outputs
+
+pretraining:
+  zinc250k: {path: zinc250k.csv}
+
+downstream:
+  bbbp:     {path: moleculenet/bbbp.csv,     labels: [p_np]}
+  bace:     {path: moleculenet/bace.csv,     labels: [Class], smiles_col: mol}
+  hiv:      {path: moleculenet/hiv.csv,      labels: [HIV_active]}
+  sider:    {path: moleculenet/sider.csv,    labels: all_except_smiles, n_labels: 27}
+  clintox:  {path: moleculenet/clintox.csv,  labels: [CT_TOX, FDA_APPROVED]}
+  tox21:    {path: moleculenet/tox21.csv,
+             labels: [NR-AR, NR-AR-LBD, NR-AhR, NR-Aromatase, NR-ER, NR-ER-LBD, NR-PPAR-gamma,
+                      SR-ARE, SR-ATAD5, SR-HSE, SR-MMP, SR-p53]}
+  toxcast:  {path: moleculenet/toxcast.csv,  labels: all_except_smiles, n_labels: 617}
+  esol:     {path: moleculenet/esol.csv,     labels: ["measured log solubility in mols per litre"]}
+  freesolv: {path: moleculenet/freesolv.csv, labels: [expt]}
+  lipo:     {path: moleculenet/lipo.csv,     labels: [exp]}
